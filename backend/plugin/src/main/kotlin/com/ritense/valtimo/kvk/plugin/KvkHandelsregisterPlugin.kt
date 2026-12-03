@@ -1,7 +1,5 @@
 package com.ritense.valtimo.kvk.plugin
 
-import com.fasterxml.jackson.module.kotlin.convertValue
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.ritense.plugin.annotation.Plugin
 import com.ritense.plugin.annotation.PluginAction
 import com.ritense.plugin.annotation.PluginActionProperty
@@ -11,6 +9,8 @@ import com.ritense.valtimo.kvk.client.KvkHandelsregisterClientConfig
 import com.ritense.valtimo.kvk.service.KvkHandelsregisterService
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.operaton.bpm.engine.delegate.DelegateExecution
+import tools.jackson.module.kotlin.convertValue
+import tools.jackson.module.kotlin.jacksonMapperBuilder
 import java.net.URI
 
 @Plugin(
@@ -81,6 +81,6 @@ class KvkHandelsregisterPlugin(
     companion object {
         private val kvkRegex = Regex("""\d{8}""")
         private val logger = KotlinLogging.logger { }
-        private val objectMapper = jacksonObjectMapper().findAndRegisterModules()
+        private val objectMapper = jacksonMapperBuilder().findAndAddModules().build()
     }
 }
