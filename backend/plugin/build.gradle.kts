@@ -42,9 +42,9 @@ dependencies {
     compileOnly("org.springframework.boot:spring-boot-starter-webflux")
 
     compileOnly("io.github.oshai:kotlin-logging-jvm:$kotlinLoggingVersion")
-    compileOnly("com.fasterxml.jackson.core:jackson-databind")
+    compileOnly("tools.jackson.core:jackson-databind")
     compileOnly("com.fasterxml.jackson.core:jackson-annotations")
-    compileOnly("com.fasterxml.jackson.core:jackson-core")
+    compileOnly("tools.jackson.core:jackson-core")
 
     // Apache deps
     implementation("org.apache.httpcomponents.client5:httpclient5:$httpclient5Version")
